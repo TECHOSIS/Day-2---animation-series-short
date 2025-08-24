@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 2 - Techosis</title>
+    <style>
+        body {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #000;
+            /* Dark background */
+            font-family: Arial, sans-serif;
+        }
+        
+        .box {
+            width: 120px;
+            height: 120px;
+            border-radius: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 1.5s, box-shadow 0.5s;
+            position: relative;
+            z-index: 0;
+            background-clip: padding-box;
+            /* Keep inner clean */
+        }
+        /* Outer Glitter Border */
+        
+        .box::after {
+            content: "";
+            position: absolute;
+            top: -4px;
+            left: -4px;
+            right: -4px;
+            bottom: -4px;
+            border-radius: 20px;
+            background: inherit;
+            /* Each box will define its own color gradient */
+            z-index: -1;
+            filter: blur(8px);
+            opacity: 0;
+            transition: opacity 0.5s;
+            background-size: 200% 200%;
+            animation: glitter 3s linear infinite;
+        }
+        
+        .box:hover::after {
+            opacity: 1;
+        }
+        
+        @keyframes glitter {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+        /* Box Colors (inside stays solid) + matching border glitter */
+        
+        .box1 {
+            background: #e74c3c;
+        }
+        
+        .box1::after {
+            background: linear-gradient(45deg, #e74c3c, #ff9999, #e74c3c);
+        }
+        
+        .box2 {
+            background: #3498db;
+        }
+        
+        .box2::after {
+            background: linear-gradient(45deg, #3498db, #85c1e9, #3498db);
+        }
+        
+        .box3 {
+            background: #2ecc71;
+        }
+        
+        .box3::after {
+            background: linear-gradient(45deg, #2ecc71, #82e0aa, #2ecc71);
+        }
+        
+        .box4 {
+            background: #9b59b6;
+        }
+        
+        .box4::after {
+            background: linear-gradient(45deg, #9b59b6, #d2b4de, #9b59b6);
+        }
+        
+        .box5 {
+            background: #f39c12;
+        }
+        
+        .box5::after {
+            background: linear-gradient(45deg, #f39c12, #f8c471, #f39c12);
+        }
+        
+        .box6 {
+            background: #1abc9c;
+        }
+        
+        .box6::after {
+            background: linear-gradient(45deg, #1abc9c, #76d7c4, #1abc9c);
+        }
+        /* Hover Glow Shadow */
+        
+        .box:hover {
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.2);
+        }
+        /* Animations */
+        
+        .box1:hover {
+            transform: translateX(120px);
+        }
+        
+        .box2:hover {
+            transform: rotate(360deg);
+        }
+        
+        .box3:hover {
+            transform: rotateX(360deg);
+        }
+        
+        .box4:hover {
+            transform: rotateY(360deg);
+        }
+        
+        .box5:hover {
+            transform: scale(1.5);
+        }
+        
+        .box6:hover {
+            transform: skew(20deg, 10deg);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="box box6">Box 1</div>
+    <div class="box box2">Box 2</div>
+    <div class="box box3">Box 3</div>
+    <div class="box box4">Box 4</div>
+    <div class="box box5">Box 5</div>
+    <div class="box box1">Box 6</div>
+</body>
+
+</html>
